@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: #030712;
+  color: #f1f5f9;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Blobs ──────────────────────────────────────── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-1 {
+  width: 650px; height: 650px;
+  top: -250px; left: -200px;
+  background: radial-gradient(circle, #06b6d4, #3b82f6);
+  animation: driftA 20s ease-in-out infinite alternate;
+}
+.blob-2 {
+  width: 550px; height: 550px;
+  bottom: -200px; right: -150px;
+  background: radial-gradient(circle, #8b5cf6, #ec4899);
+  animation: driftB 24s ease-in-out infinite alternate;
+}
+.blob-3 {
+  width: 380px; height: 380px;
+  top: 45%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #0ea5e9, #6366f1);
+  animation: driftC 16s ease-in-out infinite alternate;
+}
+@keyframes driftA { from{transform:translate(0,0) scale(1)} to{transform:translate(90px,70px) scale(1.15)} }
+@keyframes driftB { from{transform:translate(0,0) scale(1)} to{transform:translate(-70px,-60px) scale(1.2)} }
+@keyframes driftC { from{transform:translate(-50%,-50%) scale(0.9)} to{transform:translate(-50%,-50%) scale(1.12)} }
+
+/* ── Gradient text ──────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glassmorphism ──────────────────────────────── */
+.glass {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148,163,184,0.08);
+}
+
+/* ── Dot grid for hero ──────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(148,163,184,0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Form inputs ────────────────────────────────── */
+input, textarea {
+  font-family: 'Inter', sans-serif;
+}
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+/* ── Futuristic Tech Background Elements ────────── */
+.tech-grid {
+  background-size: 55px 55px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 40%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 40%, #000 45%, transparent 100%);
+}
+
+/* ── 3D Cyber Horizon Perspective Mesh ───────────── */
+.cyber-horizon {
+  position: absolute;
+  bottom: -30px;
+  left: -25%;
+  right: -25%;
+  height: 360px;
+  background-image: 
+    linear-gradient(to right, rgba(6, 182, 212, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.22) 1px, transparent 1px);
+  background-size: 55px 38px;
+  transform: perspective(340px) rotateX(66deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+  pointer-events: none;
+  animation: horizonGlide 16s linear infinite;
+}
+
+@keyframes horizonGlide {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 380px; }
+}
+
+.tech-scanline {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(6, 182, 212, 0.8) 50%, transparent 100%);
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.7), 0 0 4px #38bdf8;
+  opacity: 0.55;
+  animation: scanline 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-5vh); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+
