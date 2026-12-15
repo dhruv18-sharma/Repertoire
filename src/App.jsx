@@ -16,9 +16,8 @@ const LINKS = {
   github: "https://github.com/dhruv18-sharma",
   linkedin: "https://www.linkedin.com/in/dhruv-sharma-041216304/",
   email: "mailto:dhruv141421@gmail.com",
-  // No resume file is hosted in public/ yet, so the Resume CTA points to
-  // LinkedIn (where the latest resume/profile lives) until one is added.
-  resume: "https://www.linkedin.com/in/dhruv-sharma-041216304/",
+  // Resume PDF hosted from public/resume.pdf
+  resume: "/resume.pdf",
 };
 
 const STATS = [
@@ -634,7 +633,7 @@ function Hero({ onContact }) {
             {[
               { label: "GitHub ↗", href: LINKS.github, aria: "Dhruv Sharma on GitHub" },
               { label: "LinkedIn ↗", href: LINKS.linkedin, aria: "Dhruv Sharma on LinkedIn" },
-              { label: "Resume ↗", href: LINKS.resume, aria: "View Dhruv Sharma's resume on LinkedIn" },
+              { label: "Resume ↗", href: LINKS.resume, aria: "Download Dhruv Sharma's resume (PDF)" },
               { label: "Email ↗", href: LINKS.email, aria: "Email Dhruv Sharma" },
             ].map((link) => (
               <a
