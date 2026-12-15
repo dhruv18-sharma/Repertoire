@@ -12,17 +12,56 @@ const EMAILJS_PUBLIC_KEY  = "5S3oTz7Qcxwwoc7nH";   // e.g. "abc123XYZ"
 
 const ROLES = ["Full-Stack Engineer", "MERN Developer", "AI Integrator", "Problem Solver"];
 
+const LINKS = {
+  github: "https://github.com/dhruv18-sharma",
+  linkedin: "https://www.linkedin.com/in/dhruv-sharma-041216304/",
+  email: "mailto:dhruv141421@gmail.com",
+  // No resume file is hosted in public/ yet, so the Resume CTA points to
+  // LinkedIn (where the latest resume/profile lives) until one is added.
+  resume: "https://www.linkedin.com/in/dhruv-sharma-041216304/",
+};
+
 const STATS = [
   { value: 3,   suffix: "+",  label: "Projects Shipped" },
-  { value: 2,   suffix: "+",  label: "Years Coding" },
-  { value: 14,  suffix: "",   label: "Technologies" },
+  { value: 3,   suffix: "+",  label: "Years Coding" },
+  { value: 15,  suffix: "+",  label: "Technologies" },
   { value: 100, suffix: "%",  label: "Dedication" },
 ];
 
 const SKILLS = [
   "React", "Node.js", "Express", "MongoDB", "PostgreSQL",
-  "TypeScript", "Python", "REST APIs", "JWT Auth", "Docker",
-  "Git", "Vite", "TailwindCSS", "Framer Motion",
+  "TypeScript", "Python", "C++", "Java", "SQL",
+  "REST APIs", "JWT Auth", "Docker", "Git", "Vite",
+  "TailwindCSS", "Framer Motion",
+];
+
+const EXPERIENCE = [
+  {
+    role: "Web Developer Intern",
+    org: "AndGate Informatics",
+    meta: "5-week internship",
+    points: [
+      "Built and enhanced responsive web applications with React.js, JavaScript, HTML and CSS, focusing on usability and performance.",
+      "Built and integrated RESTful APIs with Node.js, connecting frontend components to backend services.",
+      "Worked with MongoDB for data storage, retrieval and management across full-stack features.",
+    ],
+    tags: ["React.js", "Node.js", "MongoDB", "REST APIs"],
+  },
+  {
+    role: "B.Tech, Computer Science",
+    org: "SRM IST Delhi-NCR, Ghaziabad",
+    meta: "4th year · Graduating 2027 · Based in Noida, India",
+    points: [
+      "Final-year Computer Science student building full-stack products with the MERN stack and Python.",
+      "Open to internships and full-time software developer roles (2027 batch).",
+    ],
+    tags: ["Computer Science", "2027 Batch", "Noida / Remote"],
+  },
+];
+
+const CERTIFICATIONS = [
+  "HackerRank — Java (Basic)",
+  "HackerRank — Python (Basic)",
 ];
 
 const PROJECTS = [
@@ -35,19 +74,19 @@ const PROJECTS = [
     description: "Secure, role-based digital workflow for maintenance requests and supplier coordination across fleets.",
     detail: "A comprehensive fleet management system built for defence operations. Features role-based access control (Admin, Technician, Supplier), digital maintenance request workflows, supplier coordination tools, and real-time status tracking. Fully secured with JWT authentication on a MERN stack.",
     tags: ["MongoDB", "Express", "React", "Node.js", "JWT", "RBAC"],
-    github: "https://github.com/dhruv18-sharma",
+    github: "https://github.com/dhruv18-sharma/Defence-Fleet-Management-System",
     demo: "https://defence-fleet-management-system.onrender.com/",
   },
   {
     id: 1,
-    title: "Buy BY Me",
+    title: "Buy-By-Me",
     badge: "E-Commerce",
     from: "#8b5cf6", to: "#7c3aed",
     glow: "rgba(139,92,246,0.22)",
     description: "Full-stack storefront with dynamic catalog filtering, cart management, and MongoDB Atlas cloud integration.",
     detail: "A fully featured e-commerce platform with product catalog, advanced filtering, cart & wishlist, Stripe payment integration, and order tracking. Admin dashboard for product and order management, deployed on MongoDB Atlas for scalable cloud storage.",
     tags: ["React", "Node.js", "MongoDB Atlas", "Stripe", "Redux"],
-    github: "https://github.com/dhruv18-sharma",
+    github: "https://github.com/dhruv18-sharma/Buy-By-Me",
     demo: "https://buy-by-me.vercel.app/",
   },
   {
@@ -59,7 +98,7 @@ const PROJECTS = [
     description: "Hands-free desktop voice assistant integrating natural TTS, speech recognition, and hand-tracking controls.",
     detail: "V.A.N.U. (Voice Activated Natural User Interface) is a hands-free desktop AI assistant combining speech recognition, text-to-speech, and real-time hand gesture tracking via MediaPipe & OpenCV. Supports system commands, web search, and custom workflows — entirely voice and gesture driven.",
     tags: ["Python", "OpenCV", "MediaPipe", "pyttsx3", "SpeechRecognition"],
-    github: "https://github.com/dhruv18-sharma",
+    github: "https://github.com/dhruv18-sharma/V.A.N.U",
     demo: null,
   },
 ];
@@ -110,7 +149,9 @@ function GlowCursor() {
 // ── Count-up stat card ────────────────────────────────────────────────────────
 
 function StatCard({ value, suffix, label, inView }) {
-  const [count, setCount] = useState(0);
+  // Default to the final value so stats never sit at 0 if the
+  // scroll-triggered count-up does not fire (e.g. no-JS/crawler/short viewport).
+  const [count, setCount] = useState(value);
 
   useEffect(() => {
     if (!inView) return;
@@ -131,7 +172,7 @@ function StatCard({ value, suffix, label, inView }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="glass rounded-2xl p-6 text-center border border-slate-800 hover:border-cyan-500/30 transition-colors"
     >
@@ -196,6 +237,7 @@ function ContactModal({ onClose }) {
           {...props}
           value={form[key]}
           onChange={(e) => { setForm({ ...form, [key]: e.target.value }); setErrors({ ...errors, [key]: "" }); }}
+          aria-label={props.placeholder}
           className="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-all resize-none"
         />
       ) : (
@@ -203,6 +245,7 @@ function ContactModal({ onClose }) {
           {...props}
           value={form[key]}
           onChange={(e) => { setForm({ ...form, [key]: e.target.value }); setErrors({ ...errors, [key]: "" }); }}
+          aria-label={props.placeholder}
           className="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-all"
         />
       )}
@@ -230,6 +273,7 @@ function ContactModal({ onClose }) {
       >
         <button
           id="contact-modal-close"
+          aria-label="Close contact form"
           onClick={onClose}
           className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors flex items-center justify-center text-base"
         >
@@ -277,7 +321,7 @@ function ContactModal({ onClose }) {
               <div className="text-6xl mb-4">⚠️</div>
               <h3 className="text-2xl font-bold text-white mb-2">Something went wrong</h3>
               <p className="text-slate-400 text-sm mb-6">
-                Couldn't send the email. Please try again or reach out directly at <span className="text-cyan-400">ishu2023189@gmail.com</span>.
+                Couldn't send the email. Please try again or reach out directly at <span className="text-cyan-400">dhruv141421@gmail.com</span>.
               </p>
               <button
                 onClick={() => setStatus("idle")}
@@ -363,6 +407,7 @@ function ProjectModal({ project, onClose }) {
 
         <button
           onClick={onClose}
+          aria-label="Close project details"
           className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors flex items-center justify-center text-base z-10"
         >
           ✕
@@ -388,17 +433,33 @@ function ProjectModal({ project, onClose }) {
           ))}
         </div>
 
-        <motion.a
-          href={project.demo || project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.04, boxShadow: `0 0 32px ${project.glow}` }}
-          whileTap={{ scale: 0.96 }}
-          className="w-full py-3.5 rounded-xl font-bold text-white text-sm text-center transition-shadow block"
-          style={{ background: `linear-gradient(135deg, ${project.from}, ${project.to})` }}
-        >
-          Let's Get Started →
-        </motion.a>
+        <div className="flex flex-col sm:flex-row gap-3">
+          {project.demo && (
+            <motion.a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open live demo of ${project.title}`}
+              whileHover={{ scale: 1.04, boxShadow: `0 0 32px ${project.glow}` }}
+              whileTap={{ scale: 0.96 }}
+              className="flex-1 py-3.5 rounded-xl font-bold text-white text-sm text-center transition-shadow block"
+              style={{ background: `linear-gradient(135deg, ${project.from}, ${project.to})` }}
+            >
+              Live Demo →
+            </motion.a>
+          )}
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} source code on GitHub`}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className="flex-1 py-3.5 rounded-xl font-bold text-slate-200 text-sm text-center glass border border-slate-600 hover:border-cyan-500/50 transition-colors block"
+          >
+            GitHub Code ↗
+          </motion.a>
+        </div>
       </motion.div>
     </motion.div>
   );
@@ -433,16 +494,16 @@ function Navbar({ onContact }) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 inset-x-0 z-50 glass border-b border-slate-800/50"
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#" className="gradient-text font-black text-lg tracking-tight select-none hover:opacity-90 transition-opacity">
           Dhruv Sharma<span className="text-cyan-400 font-light">.</span>
         </a>
-        <div className="flex items-center gap-6">
-          {["Skills", "Projects", "Contact"].map((item) => (
+        <div className="flex items-center gap-4 sm:gap-6">
+          {["Skills", "Experience", "Projects", "Contact"].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className="text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200 hidden sm:block"
+              className="text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200 hidden md:block"
             >
               {item}
             </a>
@@ -486,7 +547,7 @@ function Hero({ onContact }) {
             className="mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-emerald-500/30 text-emerald-400 text-xs font-mono"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Open to opportunities
+            Open to internships & full-time roles · 2027 batch
           </motion.div>
 
           {/* Greeting */}
@@ -497,9 +558,9 @@ function Hero({ onContact }) {
             className="flex items-center gap-2.5 mb-3"
           >
             <span className="text-2xl sm:text-3xl inline-block animate-bounce" style={{ animationDuration: "2.5s" }}>👋</span>
-            <span className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-200 tracking-tight">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-200 tracking-tight">
               Hey, <span className="gradient-text font-black">Dhruv Sharma</span> this side
-            </span>
+            </h1>
           </motion.div>
 
           {/* Animated Role */}
@@ -507,7 +568,7 @@ function Hero({ onContact }) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-5xl sm:text-6xl md:text-7xl font-black leading-none mb-6 min-h-[1.15em] flex items-center lg:justify-start justify-center"
+            className="text-4xl sm:text-6xl md:text-7xl font-black leading-tight mb-6 min-h-[1.15em] flex items-center lg:justify-start justify-center break-words"
           >
             <AnimatePresence mode="wait">
               <motion.span
@@ -530,8 +591,9 @@ function Hero({ onContact }) {
             transition={{ delay: 0.5 }}
             className="max-w-xl text-slate-400 text-base sm:text-lg leading-relaxed mb-10"
           >
-            Building modern web apps, scalable APIs, and intelligent
-            automation — from zero to production.
+            B.Tech CSE student at SRM IST Delhi-NCR (graduating 2027),
+            based in Noida. Building modern web apps, scalable APIs, and
+            intelligent automation — from zero to production.
           </motion.p>
 
           {/* Action Buttons */}
@@ -561,6 +623,32 @@ function Hero({ onContact }) {
               Get in touch →
             </motion.button>
           </motion.div>
+
+          {/* Social / profile links */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="flex flex-wrap gap-3 justify-center lg:justify-start mt-5"
+          >
+            {[
+              { label: "GitHub ↗", href: LINKS.github, aria: "Dhruv Sharma on GitHub" },
+              { label: "LinkedIn ↗", href: LINKS.linkedin, aria: "Dhruv Sharma on LinkedIn" },
+              { label: "Resume ↗", href: LINKS.resume, aria: "View Dhruv Sharma's resume on LinkedIn" },
+              { label: "Email ↗", href: LINKS.email, aria: "Email Dhruv Sharma" },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel="noopener noreferrer"
+                aria-label={link.aria}
+                className="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 glass border border-slate-700 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </motion.div>
         </div>
 
         {/* Right Column: Dhruv's Big Portrait Standing on Website Background */}
@@ -571,17 +659,17 @@ function Hero({ onContact }) {
           className="relative flex-1 flex items-center justify-center lg:justify-end"
         >
           {/* Ambient Cyber Neon Backlight Aura */}
-          <div className="absolute w-[360px] sm:w-[440px] h-[360px] sm:h-[440px] rounded-full bg-gradient-to-tr from-cyan-500/25 via-blue-500/20 to-purple-500/20 blur-[100px] pointer-events-none" />
+          <div className="absolute w-[320px] max-w-[90vw] sm:w-[440px] h-[320px] sm:h-[440px] rounded-full bg-gradient-to-tr from-cyan-500/25 via-blue-500/20 to-purple-500/20 blur-[100px] pointer-events-none" />
 
           {/* Decorative Sci-Fi Cyber Orbit Rings behind portrait */}
-          <div className="absolute w-[340px] sm:w-[420px] h-[340px] sm:h-[420px] rounded-full border border-cyan-500/20 pointer-events-none animate-spin" style={{ animationDuration: "35s" }} />
-          <div className="absolute w-[300px] sm:w-[370px] h-[300px] sm:h-[370px] rounded-full border border-dashed border-purple-500/25 pointer-events-none animate-spin" style={{ animationDuration: "25s", animationDirection: "reverse" }} />
+          <div className="absolute w-[300px] max-w-[88vw] sm:w-[420px] h-[300px] sm:h-[420px] rounded-full border border-cyan-500/20 pointer-events-none animate-spin" style={{ animationDuration: "35s" }} />
+          <div className="absolute w-[270px] max-w-[82vw] sm:w-[370px] h-[270px] sm:h-[370px] rounded-full border border-dashed border-purple-500/25 pointer-events-none animate-spin" style={{ animationDuration: "25s", animationDirection: "reverse" }} />
 
           {/* Large Cutout Portrait on Dark Website Background */}
           <div className="relative w-[280px] sm:w-[360px] md:w-[420px] lg:w-[450px] max-h-[560px] flex items-end justify-center select-none group">
             <img
               src="/dhruv.png"
-              alt="Dhruv Sharma"
+              alt="Portrait of Dhruv Sharma, full-stack engineer"
               className="w-full h-auto object-contain drop-shadow-[0_15px_40px_rgba(6,182,212,0.3)] transition-transform duration-500 group-hover:scale-[1.02]"
               style={{
                 maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
@@ -626,7 +714,7 @@ function Hero({ onContact }) {
 
 function Stats() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const inView = useInView(ref, { once: true, margin: "0px" });
 
   return (
     <div ref={ref} className="relative z-10 py-14 px-6">
@@ -664,6 +752,62 @@ function Skills() {
             </motion.span>
           ))}
         </div>
+      </div>
+    </Section>
+  );
+}
+
+// ── Experience & Certifications ───────────────────────────────────────────────
+
+function Experience() {
+  return (
+    <Section id="experience" className="py-24 px-6">
+      <div className="max-w-5xl mx-auto">
+        <motion.p variants={fadeUp} className="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-2">
+          Journey
+        </motion.p>
+        <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-black text-white mb-12">
+          Experience & Education
+        </motion.h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          {EXPERIENCE.map((item, i) => (
+            <motion.article
+              key={item.role}
+              variants={fadeUp}
+              custom={i}
+              className="glass rounded-2xl p-6 border border-slate-800 hover:border-cyan-500/30 transition-colors"
+            >
+              <h3 className="text-xl font-bold text-white">{item.role}</h3>
+              <p className="text-cyan-300 font-semibold text-sm mt-1">{item.org}</p>
+              <p className="text-slate-500 text-xs font-mono mt-1 mb-4">{item.meta}</p>
+              <ul className="space-y-2 mb-5">
+                {item.points.map((point) => (
+                  <li key={point} className="text-sm text-slate-400 leading-relaxed flex gap-2">
+                    <span className="text-cyan-400" aria-hidden="true">▸</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span key={tag} className="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+        <motion.div variants={fadeUp} className="glass rounded-2xl p-6 border border-slate-800">
+          <h3 className="text-lg font-bold text-white mb-3">Certifications</h3>
+          <ul className="flex flex-wrap gap-3">
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert} className="px-4 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-sm font-semibold text-slate-300">
+                🏅 {cert}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </Section>
   );
@@ -724,12 +868,38 @@ function Projects() {
                     )}
                   </div>
 
-                  <span
-                    className="text-xs font-bold transition-opacity group-hover:opacity-70"
-                    style={{ background: `linear-gradient(135deg, ${project.from}, ${project.to})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
-                  >
-                    View Details →
-                  </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className="text-xs font-bold transition-opacity group-hover:opacity-70"
+                      style={{ background: `linear-gradient(135deg, ${project.from}, ${project.to})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}
+                    >
+                      View Details →
+                    </span>
+                    <span className="flex gap-3 text-xs font-semibold">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.title} source code on GitHub`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-slate-400 hover:text-cyan-300 transition-colors"
+                      >
+                        GitHub ↗
+                      </a>
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open live demo of ${project.title}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="text-slate-400 hover:text-cyan-300 transition-colors"
+                        >
+                          Live ↗
+                        </a>
+                      )}
+                    </span>
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -759,7 +929,7 @@ function ContactCTA({ onContact }) {
           Got a project in mind?
         </motion.h2>
         <motion.p variants={fadeUp} className="text-slate-400 text-lg mb-10">
-          Open to freelance work and full-time roles. Let's build something great together.
+          Open to internships and full-time roles (2027 batch), plus freelance projects. Based in Noida, open to remote. Let's build something great together.
         </motion.p>
         <motion.button
           id="cta-contact-btn"
@@ -781,9 +951,14 @@ function ContactCTA({ onContact }) {
 
 function Footer() {
   return (
-    <footer className="relative z-10 border-t border-slate-800/50 py-8 text-center">
+    <footer className="relative z-10 border-t border-slate-800/50 py-10 px-6 text-center">
+      <nav aria-label="Social links" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4">
+        <a href={LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="Dhruv Sharma on GitHub" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">GitHub</a>
+        <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Dhruv Sharma on LinkedIn" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">LinkedIn</a>
+        <a href={LINKS.email} aria-label="Email Dhruv Sharma" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">dhruv141421@gmail.com</a>
+      </nav>
       <p className="text-slate-600 text-sm font-mono">
-        © {new Date().getFullYear()} Dhruv Sharma — Built with React + Framer Motion
+        © {new Date().getFullYear()} Dhruv Sharma · Repertoire — Built with React + Framer Motion
       </p>
     </footer>
   );
@@ -808,6 +983,7 @@ export default function App() {
         <Hero onContact={() => setShowContact(true)} />
         <Stats />
         <Skills />
+        <Experience />
         <Projects />
         <ContactCTA onContact={() => setShowContact(true)} />
       </main>
