@@ -957,7 +957,7 @@ function Footer() {
         <a href={LINKS.email} aria-label="Email Dhruv Sharma" className="text-sm text-slate-400 hover:text-cyan-300 transition-colors">dhruv141421@gmail.com</a>
       </nav>
       <p className="text-slate-600 text-sm font-mono">
-        © {new Date().getFullYear()} Dhruv Sharma · Repertoire — Built with React + Framer Motion
+        © {new Date().getFullYear()} Dhruv Sharma · Avodotik — Built with React + Framer Motion
       </p>
     </footer>
   );

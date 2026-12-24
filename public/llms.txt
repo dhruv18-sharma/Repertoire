@@ -1,6 +1,6 @@
-# Repertoire — Dhruv Sharma
+# Avodotik — Dhruv Sharma
 
-> Repertoire is the personal portfolio website of Dhruv Sharma, a full-stack developer and B.Tech Computer Science student at SRM IST Delhi-NCR (graduating 2027), based in Noida, India.
+> Avodotik is the personal portfolio website of Dhruv Sharma, a full-stack developer and B.Tech Computer Science student at SRM IST Delhi-NCR (graduating 2027), based in Noida, India.
 
 ## About
 - Name: Dhruv Sharma
