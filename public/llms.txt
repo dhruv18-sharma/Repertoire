@@ -1,0 +1,22 @@
+# Repertoire — Dhruv Sharma
+
+> Repertoire is the personal portfolio website of Dhruv Sharma, a full-stack developer and B.Tech Computer Science student at SRM IST Delhi-NCR (graduating 2027), based in Noida, India.
+
+## About
+- Name: Dhruv Sharma
+- Role: Full-Stack Developer (MERN stack: MongoDB, Express, React, Node.js; also Python, C++, Java, SQL)
+- Experience: Web Developer Intern at AndGate Informatics (React, Node.js, MongoDB, REST APIs)
+- Education: B.Tech Computer Science, SRM IST Delhi-NCR, 2027 batch
+- Location: Noida, India
+- Open to: software developer internships and full-time fresher roles, India and remote
+
+## Projects
+- Defence Fleet Management System: MERN stack fleet/maintenance management with role-based access — https://github.com/dhruv18-sharma/Defence-Fleet-Management-System
+- Buy-By-Me: e-commerce web application — https://github.com/dhruv18-sharma/Buy-By-Me
+- V.A.N.U.: Voice Activated Natural User Interface, hands-free desktop voice assistant (Python, OpenCV, MediaPipe) — https://github.com/dhruv18-sharma/V.A.N.U
+
+## Links
+- Portfolio: https://repertoire-xi.vercel.app/
+- Resume: https://repertoire-xi.vercel.app/resume.pdf
+- LinkedIn: https://www.linkedin.com/in/dhruv-sharma-041216304/
+- GitHub: https://github.com/dhruv18-sharma
