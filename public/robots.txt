@@ -17,4 +17,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://repertoire-xi.vercel.app/sitemap.xml
+Sitemap: https://avodotik.vercel.app/sitemap.xml

@@ -16,7 +16,7 @@
 - V.A.N.U.: Voice Activated Natural User Interface, hands-free desktop voice assistant (Python, OpenCV, MediaPipe) — https://github.com/dhruv18-sharma/V.A.N.U
 
 ## Links
-- Portfolio: https://repertoire-xi.vercel.app/
-- Resume: https://repertoire-xi.vercel.app/resume.pdf
+- Portfolio: https://avodotik.vercel.app/
+- Resume: https://avodotik.vercel.app/resume.pdf
 - LinkedIn: https://www.linkedin.com/in/dhruv-sharma-041216304/
 - GitHub: https://github.com/dhruv18-sharma
